@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Software Requirements Specification - Modern Hangman Game</title>
+<style>
+  body { 
+      font-family: "Segoe UI", Arial, sans-serif; 
+      line-height: 1.6; 
+      margin: 40px auto; 
+      max-width: 800px; 
+      padding: 0 40px; 
+      color: #000; 
+  }
+  h1 { text-align: center; color: #111; font-size: 32px; margin-bottom: 10px; }
+  h2 { font-size: 24px; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-top: 40px; }
+  h3 { font-size: 18px; margin-top: 25px; }
+  .cover-page { text-align: center; margin-bottom: 100px; margin-top: 80px; }
+  .cover-page h2 { border: none; font-size: 20px; font-weight: normal; margin: 0; padding: 0; }
+  .cover-details { font-weight: bold; font-size: 18px; line-height: 1.8; margin-top: 50px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  th, td { border: 1px solid #aaa; padding: 12px; text-align: left; }
+  th { background-color: #f4f4f4; }
+  a { color: #000; text-decoration: none; }
+  ul { padding-left: 20px; }
+  hr { margin: 40px 0; border: 0; border-top: 1px solid #ccc; }
+  
+  /* Print formatting */
+  @media print {
+      body { margin: 0; padding: 20mm; max-width: none; }
+      .page-break { page-break-before: always; }
+      a { text-decoration: none; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-page">
+    <h1>Software Requirements Specification</h1>
+    <h2>for</h2>
+    <h1 style="border-bottom: 2px solid #ccc; padding-bottom: 30px; margin-top: 10px; display:inline-block;">Modern Hangman Game</h1>
+    <div class="cover-details">
+        <p>Version 1.0 approved</p>
+        <p>Prepared by anwar abdulkadir awal</p>
+        <p>FINAL INTERNATIONAL UNIVERSITY<br>FACULTY OF ENGINEERING</p>
+        <p style="margin-top: 40px; font-weight: normal;">Date created: March 29, 2026</p>
+    </div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>Table of Contents</h2>
+<ul>
+  <li><a href="#1-introduction">1. Introduction</a></li>
+  <li><a href="#2-overall-description">2. Overall Description</a></li>
+  <li><a href="#3-external-interface-requirements">3. External Interface Requirements</a></li>
+  <li><a href="#4-system-features">4. System Features</a></li>
+  <li><a href="#5-other-nonfunctional-requirements">5. Other Nonfunctional Requirements</a></li>
+  <li><a href="#6-other-requirements">6. Other Requirements</a></li>
+</ul>
+
+<h2 id="revision-history">Revision History</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Date</th>
+      <th>Reason For Changes</th>
+      <th>Version</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>anwar abdulkadir awal</td>
+      <td>03/29/2026</td>
+      <td>Initial Draft</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-purpose">1.1 Purpose</h3>
+<p>The purpose of this document is to specify the software requirements for the "Modern Hangman Game" Version 1.0. This SRS covers the entirety of the system as it is a complete, standalone client-side web application.</p>
+
+<h3 id="12-document-conventions">1.2 Document Conventions</h3>
+<p>This document follows standard typographical conventions. Main headings are formatted in bold and large font sizes. System requirements and specific feature IDs are labeled sequentially (e.g., REQ-1, REQ-2) for easy tracking and reference.</p>
+
+<h3 id="13-intended-audience">1.3 Intended Audience and Reading Suggestions</h3>
+<p>This document is primarily intended for course instructors, UI/UX designers, and software developers evaluating or extending the project.</p>
+<ul>
+    <li>Readers should begin with <strong>Section 1 and 2</strong> to gain a high-level understanding of the project's purpose and scope.</li>
+    <li>Developers should focus strictly on <strong>Section 3 and 4</strong> for interface constraints and functional requirements.</li>
+</ul>
+
+<h3 id="14-product-scope">1.4 Product Scope</h3>
+<p>The "Modern Hangman Game" is a browser-based, interactive web application designed to provide users with a fun, engaging, and beautifully designed word-guessing game. The software aims to demonstrate efficient DOM manipulation, state management, and responsive CSS styling (including a dark/light mode toggle). Its primary object is to entertain users while testing their vocabulary across distinct word categories.</p>
+
+<h3 id="15-references">1.5 References</h3>
+<p>N/A</p>
+
+<h2 id="2-overall-description">2. Overall Description</h2>
+<h3 id="21-product-perspective">2.1 Product Perspective</h3>
+<p>The Modern Hangman Game is a new, self-contained web product. It operates entirely within the user's web browser on the client side. No external backend servers, APIs, or databases are required, ensuring zero latency and 100% uptime for local users.</p>
+
+<h3 id="22-product-functions">2.2 Product Functions</h3>
+<ul>
+    <li>Selecting a word category from a predefined list.</li>
+    <li>Toggling between dark mode and light mode aesthetics.</li>
+    <li>Inputting guesses using a physical hardware keyboard or an on-screen graphical keyboard.</li>
+    <li>Viewing visual feedback for guesses (animated revealed letters, Hangman SVG drawing progression).</li>
+    <li>Restarting the game or changing categories upon winning or losing.</li>
+</ul>
+
+<h3 id="23-user-classes">2.3 User Classes and Characteristics</h3>
+<p><strong>Casual Gamers / Students:</strong> The primary user class. They require an intuitive interface, clear instructions, and rapid responsiveness to enjoy the game. Technical expertise is low; therefore, no complex setup or installations are required.</p>
+
+<h3 id="24-operating-environment">2.4 Operating Environment</h3>
+<p>The software operates within any modern web browser (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge). It is built to be responsive, meaning it can run on traditional desktop computers, laptops, tablets, and mobile devices natively.</p>
+
+<h3 id="25-design-constraints">2.5 Design and Implementation Constraints</h3>
+<ul>
+    <li>The project must be implemented purely using Vanilla web technologies: HTML5, CSS3, and JavaScript (ES6+).</li>
+    <li>The use of external JavaScript frameworks (such as React, Vue, or Angular) is prohibited to demonstrate raw JS DOM skills.</li>
+    <li>The use of external CSS frameworks (such as TailwindCSS or Bootstrap) is prohibited.</li>
+</ul>
+
+<h3 id="26-user-documentation">2.6 User Documentation</h3>
+<p>The product does not require an external user manual, as the gameplay instructions are self-evident and communicated directly through the UI.</p>
+
+<h3 id="27-assumptions">2.7 Assumptions and Dependencies</h3>
+<ul>
+    <li><strong>Assumption:</strong> The user's device has a functional web browser with JavaScript enabled.</li>
+    <li><strong>Dependency:</strong> The UI relies on Google Fonts (Outfit) and FontAwesome (for Icons), requiring an active internet connection to load these external assets. If offline, fallback system fonts will be utilized.</li>
+</ul>
+
+<h2 id="3-external-interface-requirements">3. External Interface Requirements</h2>
+<h3 id="31-user-interfaces">3.1 User Interfaces</h3>
+<p>The user interface is designed with a "glassmorphism" aesthetic, featuring semi-transparent panels and blur effects.</p>
+<ul>
+    <li><strong>Main Display:</strong> Centered panel prominently displaying the SVG Hangman scaffold and the word puzzle (blank placeholders for un-guessed letters).</li>
+    <li><strong>Controls:</strong> An on-screen interactive QWERTY/Alphabetical keyboard that disables keys once clicked.</li>
+    <li><strong>Navigation:</strong> A theme toggle button (moon/sun icon) at the top right, and a "Back" button to return to category selection.</li>
+</ul>
+
+<h3 id="32-hardware-interfaces">3.2 Hardware Interfaces</h3>
+<ul>
+    <li><strong>Mouse / Touchpad / Touchscreen:</strong> For interacting with on-screen buttons.</li>
+    <li><strong>Physical Keyboard:</strong> The system listens for keys pressed events to transparently map hardware keystrokes (A-Z) to the equivalent in-game guess.</li>
+</ul>
+
+<h3 id="33-software-interfaces">3.3 Software Interfaces</h3>
+<p>Because the application runs entirely locally in the browser, it has no direct dependencies on external software interfaces, databases, or operating systems beyond standard browser APIs (e.g., standard DOM API, LocalStorage API for saving the frontend theme preference).</p>
+
+<h3 id="34-communications-interfaces">3.4 Communications Interfaces</h3>
+<p>This application does not transmit data over a network or rely on server-side communications protocols (HTTP/FTP), except for the initial retrieval of the site files and external font resources via standard HTTPS.</p>
+
+<h2 id="4-system-features">4. System Features</h2>
+<h3 id="41-play-game">4.1 Play Game Session</h3>
+<p><strong>Priority: High.</strong> The core functionality allowing a user to select a category, guess letters, and either win or lose a round of Hangman.</p>
+<p><strong>Stimulus/Response Sequences:</strong></p>
+<ol>
+    <li>User clicks a category. <em>Response:</em> System loads a random word from the selected category array, resets hangman graphics, and renders the game screen layout.</li>
+    <li>User clicks the letter "A" or types "A" on the keyboard. <em>Response:</em> If "A" is in the word: the system reveals all instances of "A". If "A" is not in the word: the system draws one part of the Hangman figure, subtracts a life counter, and highlights the key red.</li>
+    <li>User guesses all letters successfully. <em>Response:</em> System triggers the "You Won!" modal dialog state.</li>
+</ol>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+    <li><strong>REQ-1:</strong> The system shall maintain predefined lists of words categorized by genre (Animals, Things, Superheroes, Celebrities).</li>
+    <li><strong>REQ-2:</strong> The system shall restrict the user to a maximum of 6 incorrect guesses per round.</li>
+    <li><strong>REQ-3:</strong> The system shall progressively render an SVG figure corresponding to the number of incorrect guesses.</li>
+    <li><strong>REQ-4:</strong> The system shall permanently disable an on-screen keyboard letter button once it has been pressed during that round.</li>
+    <li><strong>REQ-5:</strong> The system shall gracefully handle multi-word strings by automatically revealing spaces visually without requiring user input.</li>
+</ul>
+
+<h3 id="42-theme-toggle">4.2 Theme Toggling</h3>
+<p><strong>Priority: Medium.</strong> Allows the user to toggle the visual aesthetic of the application between "Dark Mode" and "Light Mode."</p>
+<p><strong>Stimulus/Response Sequences:</strong></p>
+<ol>
+    <li>User clicks the Moon/Sun icon on the top right navigational bar. <em>Response:</em> System instantly transitions CSS variables to swap color palettes overriding the default state and saves the preference to the browser's persistent storage.</li>
+</ol>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+    <li><strong>REQ-6:</strong> The system shall switch between dark and light CSS variable sets dynamically without requiring a page reload.</li>
+    <li><strong>REQ-7:</strong> The system shall persist the user's selected theme in the browser to remember the preference for future sessions.</li>
+</ul>
+
+<h2 id="5-other-nonfunctional-requirements">5. Other Nonfunctional Requirements</h2>
+<h3 id="51-performance-requirements">5.1 Performance Requirements</h3>
+<ul>
+    <li>Keystrokes and on-screen graphical clicks must reflect on the UI instantaneously (under 50ms latency) to ensure smooth gameplay behavior.</li>
+    <li>The CSS animations and SVG transformations must run smoothly without jitter.</li>
+</ul>
+
+<h3 id="52-safety-requirements">5.2 Safety Requirements</h3>
+<p>There are no safety hazards associated with this digital software product.</p>
+
+<h3 id="53-security-requirements">5.3 Security Requirements</h3>
+<p>The application processes absolutely no Personal Identifiable Information (PII). No user authentication is required.</p>
+
+<h3 id="54-software-quality">5.4 Software Quality Attributes</h3>
+<ul>
+    <li><strong>Usability:</strong> The interface must be completely intuitive so that a user requires zero manual training to play the game.</li>
+    <li><strong>Portability:</strong> Must function across multiple desktop environments (Windows, macOS, Linux) and mobile OS environments.</li>
+    <li><strong>Reliability:</strong> The core event listener logic must ensure that programmatic edge cases do not crash the game or result in unexpected UI state behavior.</li>
+</ul>
+
+<h3 id="55-business-rules">5.5 Business Rules</h3>
+<p>Only alphabet case-insensitive characters (A-Z) will increment the guess logic evaluation. Other keystrokes are completely ignored by the software event listener loop.</p>
+
+<h2 id="6-other-requirements">6. Other Requirements</h2>
+<p>N/A</p>
+
+</body>
+</html>

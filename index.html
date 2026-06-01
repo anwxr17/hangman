@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Hangman</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for the theme toggle icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1>Hangman</h1>
+            </div>
+            <div class="controls">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main id="category-screen" class="screen active">
+            <div class="glass-panel text-center">
+                <h2>Select a Category</h2>
+                <p>Choose a category to start the game.</p>
+                <div class="category-grid">
+                    <button class="category-btn" data-category="animals">
+                        <i class="fas fa-paw"></i> Animals
+                    </button>
+                    <button class="category-btn" data-category="things">
+                        <i class="fas fa-box"></i> Things
+                    </button>
+                    <button class="category-btn" data-category="superheroes">
+                        <i class="fas fa-mask"></i> Superheroes
+                    </button>
+                    <button class="category-btn" data-category="celebrities">
+                        <i class="fas fa-star"></i> Celebrities
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <main id="game-screen" class="screen">
+            <div class="game-header">
+                <button id="back-btn" class="icon-btn" aria-label="Back to Categories">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="current-category">
+                    Category: <span id="category-name">Animals</span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+                <div class="hangman-container glass-panel">
+                    <svg viewBox="0 0 200 250" class="figure-svg">
+                        <line x1="10" y1="240" x2="190" y2="240" class="scaffold" />
+                        <line x1="50" y1="240" x2="50" y2="20" class="scaffold" />
+                        <line x1="50" y1="20" x2="130" y2="20" class="scaffold" />
+                        <line x1="50" y1="50" x2="80" y2="20" class="scaffold" />
+                        <line x1="130" y1="20" x2="130" y2="50" class="scaffold" />
+                        
+                        <g id="figure-parts">
+                            <circle cx="130" cy="75" r="25" class="figure-part head hide" />
+                            <line x1="130" y1="100" x2="130" y2="160" class="figure-part body hide" />
+                            <line x1="130" y1="110" x2="100" y2="140" class="figure-part arm hide" />
+                            <line x1="130" y1="110" x2="160" y2="140" class="figure-part arm hide" />
+                            <line x1="130" y1="160" x2="100" y2="200" class="figure-part leg hide" />
+                            <line x1="130" y1="160" x2="160" y2="200" class="figure-part leg hide" />
+                        </g>
+
+                        <text x="50%" y="240" text-anchor="middle" class="lives-text">
+                            Lives left: <tspan id="lives-count">6</tspan>
+                        </text>
+                    </svg>
+                </div>
+
+                <div class="interaction-container">
+                    <div id="word-container" class="word-container glass-panel">
+                    </div>
+                    
+                    <div id="keyboard-container" class="keyboard-container glass-panel">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="game-modal" class="modal">
+            <div class="modal-content glass-panel">
+                <h2 id="modal-title">Game Over</h2>
+                <p id="modal-message">The word was: <span id="modal-word-reveal" class="highlight"></span></p>
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="primary-btn">Play Again</button>
+                    <button id="change-category-btn" class="secondary-btn">Change Category</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
